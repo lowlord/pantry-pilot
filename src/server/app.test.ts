@@ -41,3 +41,35 @@ test("stats prints the same format with no database at all", () => {
     rmSync(empty, { recursive: true, force: true });
   }
 });
+
+test("GET /api/grocery-list with no recipes returns empty array", async () => {
+  const res = await createApp(db).request("/api/grocery-list");
+  expect(res.status).toBe(200);
+  expect(await res.json()).toEqual([]);
+});
+
+test("GET /api/grocery-list returns all ingredients with recipe names", async () => {
+  const app = createApp(db);
+  await app.request("/api/recipes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: "Pasta",
+      ingredients: [
+        { name: "spaghetti", quantity: "500", unit: "g" },
+        { name: "tomatoes", quantity: "3", unit: "" },
+      ],
+    }),
+  });
+  const res = await app.request("/api/grocery-list");
+  expect(res.status).toBe(200);
+  const list = await res.json();
+  expect(list).toHaveLength(2);
+  expect(list[0].name).toBe("spaghetti");
+  expect(list[0].quantity).toBe("500");
+  expect(list[0].unit).toBe("g");
+  expect(list[0].recipeName).toBe("Pasta");
+  expect(list[1].name).toBe("tomatoes");
+  expect(list[1].quantity).toBe("3");
+  expect(list[1].recipeName).toBe("Pasta");
+});
