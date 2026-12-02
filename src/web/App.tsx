@@ -94,7 +94,7 @@ export function App() {
             type="text"
             value={recipeName}
             onChange={(e) => setRecipeName(e.target.value)}
-            style={{ width: "100%", padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4 }}
+            style={{ width: "100%", padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, boxSizing: "border-box" }}
             placeholder="e.g., Pasta"
           />
         </div>
@@ -109,7 +109,7 @@ export function App() {
                   value={ing.name}
                   onChange={(e) => updateIngredient(i, "name", e.target.value)}
                   placeholder="ingredient name"
-                  style={{ flex: 1, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44 }}
+                  style={{ flex: 1, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44, boxSizing: "border-box" }}
                 />
                 {ingredients.length > 1 && (
                   <button
@@ -127,14 +127,14 @@ export function App() {
                   value={ing.quantity}
                   onChange={(e) => updateIngredient(i, "quantity", e.target.value)}
                   placeholder="quantity"
-                  style={{ flex: 1, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44 }}
+                  style={{ flex: 1, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44, boxSizing: "border-box" }}
                 />
                 <input
                   type="text"
                   value={ing.unit}
                   onChange={(e) => updateIngredient(i, "unit", e.target.value)}
                   placeholder="unit"
-                  style={{ flex: 1, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44 }}
+                  style={{ flex: 1, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44, boxSizing: "border-box" }}
                 />
               </div>
             </div>
