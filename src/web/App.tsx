@@ -175,7 +175,7 @@ export function App() {
         ) : (
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {groceryList.map((item, i) => (
-              <li key={i} style={{ padding: "0.5rem 0", borderBottom: "1px solid #eee" }}>
+              <li key={i} style={{ padding: "0.5rem 0", borderBottom: "1px solid #eee", overflowWrap: "anywhere" }}>
                 {item.name}
                 {item.quantity && ` ${item.quantity}`}
                 {item.unit && ` ${item.unit}`}
