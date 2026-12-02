@@ -5,9 +5,9 @@
 
 assistant: pi
 tiers:
-  large: { provider: pi, model: openrouter/anthropic/claude-sonnet-4.5 }
-  medium: { provider: pi, model: openrouter/anthropic/claude-sonnet-4.5 }
-  small: { provider: pi, model: openrouter/anthropic/claude-sonnet-4.5 }
+  large: { provider: pi, model: openrouter/anthropic/claude-sonnet-5.5 }
+  medium: { provider: pi, model: openrouter/anthropic/claude-sonnet-5.5 }
+  small: { provider: pi, model: openrouter/anthropic/claude-sonnet-5.5 }
 
 worktree:
   # Base every worktree on main without asking GitHub first (a failed lookup kills the run).
