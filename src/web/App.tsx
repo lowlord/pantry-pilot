@@ -102,42 +102,46 @@ export function App() {
         <div style={{ marginBottom: "1rem" }}>
           <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: 500 }}>Ingredients</label>
           {ingredients.map((ing, i) => (
-            <div key={i} style={{ display: "flex", gap: "0.5rem", marginBottom: "0.5rem", alignItems: "center" }}>
-              <input
-                type="text"
-                value={ing.name}
-                onChange={(e) => updateIngredient(i, "name", e.target.value)}
-                placeholder="ingredient name"
-                style={{ flex: 1, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44 }}
-              />
-              <input
-                type="text"
-                value={ing.quantity}
-                onChange={(e) => updateIngredient(i, "quantity", e.target.value)}
-                placeholder="qty"
-                style={{ width: 70, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44 }}
-              />
-              <input
-                type="text"
-                value={ing.unit}
-                onChange={(e) => updateIngredient(i, "unit", e.target.value)}
-                placeholder="unit"
-                style={{ width: 70, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44 }}
-              />
-              {ingredients.length > 1 && (
-                <button
-                  onClick={() => removeIngredient(i)}
-                  style={{ padding: "0.5rem 0.75rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, background: "#fff", cursor: "pointer", minHeight: 44 }}
-                  type="button"
-                >
-                  Remove
-                </button>
-              )}
+            <div key={i} style={{ marginBottom: "0.75rem", border: "1px solid #e0e0e0", borderRadius: 4, padding: "0.5rem" }}>
+              <div style={{ display: "flex", gap: "0.5rem", marginBottom: "0.5rem" }}>
+                <input
+                  type="text"
+                  value={ing.name}
+                  onChange={(e) => updateIngredient(i, "name", e.target.value)}
+                  placeholder="ingredient name"
+                  style={{ flex: 1, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44 }}
+                />
+                {ingredients.length > 1 && (
+                  <button
+                    onClick={() => removeIngredient(i)}
+                    style={{ padding: "0.5rem 0.75rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, background: "#fff", cursor: "pointer", minHeight: 44, flexShrink: 0 }}
+                    type="button"
+                  >
+                    Remove
+                  </button>
+                )}
+              </div>
+              <div style={{ display: "flex", gap: "0.5rem" }}>
+                <input
+                  type="text"
+                  value={ing.quantity}
+                  onChange={(e) => updateIngredient(i, "quantity", e.target.value)}
+                  placeholder="quantity"
+                  style={{ flex: 1, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44 }}
+                />
+                <input
+                  type="text"
+                  value={ing.unit}
+                  onChange={(e) => updateIngredient(i, "unit", e.target.value)}
+                  placeholder="unit"
+                  style={{ flex: 1, padding: "0.5rem", fontSize: "1rem", border: "1px solid #ccc", borderRadius: 4, minHeight: 44 }}
+                />
+              </div>
             </div>
           ))}
           <button
             onClick={addIngredientRow}
-            style={{ padding: "0.5rem 1rem", fontSize: "1rem", border: "1px solid #666", borderRadius: 4, background: "#fff", cursor: "pointer", minHeight: 44 }}
+            style={{ padding: "0.5rem 1rem", fontSize: "1rem", border: "1px solid #666", borderRadius: 4, background: "#fff", cursor: "pointer", minHeight: 44, marginTop: "0.5rem" }}
             type="button"
           >
             Add ingredient

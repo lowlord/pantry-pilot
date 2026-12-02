@@ -42,59 +42,6 @@ test("stats prints the same format with no database at all", () => {
   }
 });
 
-test("POST /api/recipes creates a recipe with ingredients", async () => {
-  const app = createApp(db);
-  const res = await app.request("/api/recipes", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      name: "Pasta",
-      ingredients: [
-        { name: "spaghetti", quantity: "500", unit: "g" },
-        { name: "tomatoes", quantity: "3", unit: "" },
-      ],
-    }),
-  });
-  expect(res.status).toBe(201);
-  const recipe = await res.json();
-  expect(recipe.id).toBeGreaterThan(0);
-  expect(recipe.name).toBe("Pasta");
-  expect(recipe.ingredients).toHaveLength(2);
-  expect(recipe.ingredients[0].name).toBe("spaghetti");
-  expect(recipe.ingredients[0].quantity).toBe("500");
-  expect(recipe.ingredients[0].unit).toBe("g");
-  expect(recipe.ingredients[1].name).toBe("tomatoes");
-  expect(recipe.ingredients[1].quantity).toBe("3");
-});
-
-test("GET /api/recipes with no recipes returns empty array", async () => {
-  const res = await createApp(db).request("/api/recipes");
-  expect(res.status).toBe(200);
-  expect(await res.json()).toEqual([]);
-});
-
-test("GET /api/recipes returns all recipes with their ingredients", async () => {
-  const app = createApp(db);
-  await app.request("/api/recipes", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: "Pasta", ingredients: [{ name: "spaghetti", quantity: "500", unit: "g" }] }),
-  });
-  await app.request("/api/recipes", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: "Salad", ingredients: [{ name: "lettuce", quantity: "1", unit: "head" }] }),
-  });
-  const res = await app.request("/api/recipes");
-  expect(res.status).toBe(200);
-  const recipes = await res.json();
-  expect(recipes).toHaveLength(2);
-  expect(recipes[0].name).toBe("Pasta");
-  expect(recipes[0].ingredients).toHaveLength(1);
-  expect(recipes[1].name).toBe("Salad");
-  expect(recipes[1].ingredients).toHaveLength(1);
-});
-
 test("GET /api/grocery-list with no recipes returns empty array", async () => {
   const res = await createApp(db).request("/api/grocery-list");
   expect(res.status).toBe(200);

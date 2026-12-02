@@ -3,7 +3,6 @@ import type { Database } from "bun:sqlite";
 import { countEvents } from "./db";
 
 type Ingredient = { name: string; quantity?: string; unit?: string };
-type Recipe = { id: number; name: string; ingredients: Array<{ id: number; name: string; quantity: string | null; unit: string | null }> };
 type GroceryItem = { name: string; quantity: string | null; unit: string | null; recipeName: string };
 
 // The API. Every route the UI calls lives under /api. /health answers once the app can serve.
@@ -26,28 +25,17 @@ export function createApp(db: Database): Hono {
       const result = db.query("INSERT INTO recipes (name) VALUES (?) RETURNING id").get(body.name) as { id: number };
       const recipeId = result.id;
 
-      const insertIngredient = db.query("INSERT INTO ingredients (recipe_id, name, quantity, unit) VALUES (?, ?, ?, ?) RETURNING id");
-      const ingredients: Recipe["ingredients"] = [];
+      const insertIngredient = db.query("INSERT INTO ingredients (recipe_id, name, quantity, unit) VALUES (?, ?, ?, ?)");
       for (const ing of body.ingredients) {
-        const ingResult = insertIngredient.get(recipeId, ing.name, ing.quantity ?? null, ing.unit ?? null) as { id: number };
-        ingredients.push({ id: ingResult.id, name: ing.name, quantity: ing.quantity ?? null, unit: ing.unit ?? null });
+        insertIngredient.run(recipeId, ing.name, ing.quantity ?? null, ing.unit ?? null);
       }
 
       db.exec("COMMIT;");
-      return c.json({ id: recipeId, name: body.name, ingredients }, 201);
+      return c.json({ success: true }, 201);
     } catch (err) {
       db.exec("ROLLBACK;");
       throw err;
     }
-  });
-
-  app.get("/api/recipes", (c) => {
-    const recipes = db.query("SELECT id, name FROM recipes").all() as { id: number; name: string }[];
-    const result: Recipe[] = recipes.map((recipe) => {
-      const ingredients = db.query("SELECT id, name, quantity, unit FROM ingredients WHERE recipe_id = ?").all(recipe.id) as { id: number; name: string; quantity: string | null; unit: string | null }[];
-      return { ...recipe, ingredients };
-    });
-    return c.json(result);
   });
 
   app.get("/api/grocery-list", (c) => {
